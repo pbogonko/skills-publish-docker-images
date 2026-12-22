@@ -11,9 +11,9 @@ on:
       - main
   workflow_dispatch:
 
-permissions:
-  contents: read
-  packages: write
+  permissions:
+    contents: read
+    packages: write
 
 jobs:
   build-and-push:
@@ -37,6 +37,7 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ghcr.io/pbogonko/skills-publish-docker-images/stackoverflown
+ 
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
